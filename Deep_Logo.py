@@ -8,11 +8,11 @@ def leer_matriz(nombre_archivo):
     return matriz
 
 
-pre_arr1 = leer_matriz("pre_arr1.txt")
-pre_arr2 = leer_matriz("pre_arr2.txt")
-pre_arr3 = leer_matriz("pre_arr3.txt")
-pre_arr4 = leer_matriz("pre_arr4.txt")
-pre_arr5 = leer_matriz("pre_arr5.txt")
+pre_arr1 = leer_matriz("dataset/pre_arr1.txt")
+pre_arr2 = leer_matriz("dataset/pre_arr2.txt")
+pre_arr3 = leer_matriz("dataset/pre_arr3.txt")
+pre_arr4 = leer_matriz("dataset/pre_arr4.txt")
+pre_arr5 = leer_matriz("dataset/pre_arr5.txt")
 
 pre_arrays = [pre_arr1, pre_arr2, pre_arr3 , pre_arr4, pre_arr5]
 post_arrays = []
@@ -35,16 +35,8 @@ for post_arr in post_arrays:
                 matriz_r[x][y] += matriz_temp[x][y]
 
 
-arr_nuevo = [
-  -1,-1, 1, 1, 1, 1,-1, 1,
-  -1, 1, 1, 1, 1, 1,-1,-1,
-  -1,-1,-1,-1,-1,-1,-1,-1,
-   1,-1,-1,-1,-1,-1,-1, 1,
-  1,-1, 1, 1, 1,-1,-1,-1,
-  1, 1, 1, 1, 1, 1,-1,-1,
-  1,-1, 1, 1, 1, 1,-1,-1,
-  1,-1, 1, 1,-1, 1, 1,-1
-]
+with open("dataset/arr_nuevo.txt", "r") as f:
+    arr_nuevo = [int(x) for x in f.read().strip().split()]
 
 def actualizar(vector, matriz):
     res = []
